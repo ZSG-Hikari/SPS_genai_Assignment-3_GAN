@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assignment-3"
+version = "0.1.0"
+readme = "README.md"
+description = "PyTorch GAN trained on MNIST with FastAPI inference"
+authors = [{ name = "Sachin Otsuka Arjun" }]
+requires-python = ">=3.9"
+
+dependencies = [
+  "torch==2.9.0+cpu",
+  "torchvision==0.24.0+cpu",
+  "torchaudio==2.9.0+cpu",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.8.0",
+  "numpy==1.26.4",
+  "Pillow==12.0.0",
+  "pyyaml>=6.0.0",
+  "requests>=2.32.0"
+]
+
+[tool.setuptools]
+packages = ["src", "api"]
+include-package-data = true
+
+[project.scripts]
+train-gan = "src.train:main"
